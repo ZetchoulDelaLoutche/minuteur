@@ -1,5 +1,5 @@
 // Réseau d'abord, copie locale si hors ligne.
-const CACHE = 'minuteur-v4';
+const CACHE = 'minuteur-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
