@@ -68,7 +68,7 @@ nav [aria-current=page]{color:var(--ink);font-weight:700}
 .sub{font-size:18px;margin:18px 2px 10px}.sub::first-letter{text-transform:uppercase}
 .pal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .pal button{height:52px;border-radius:16px;background:var(--v);color:#101113;display:grid;place-items:center}.pal svg{visibility:hidden}.pal [aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.pal [aria-pressed=true] svg{visibility:visible}
-.log{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-left:8px solid var(--v)}.log>div{flex:1}.log+.log{border-top:1px solid var(--line)}
+.log{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 6px 10px 18px;border-left:8px solid var(--v)}.log>div{flex:1}.log+.log{border-top:1px solid var(--line)}
 .log b{font-variant-numeric:tabular-nums}
 #run{position:fixed;inset:0;z-index:5;background:color-mix(in srgb,var(--c) 48%,#fff);color:#0c0d0f;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(26px + env(safe-area-inset-bottom,0px))}
 #fill{position:absolute;inset:0;background:var(--c);transform-origin:bottom}
@@ -177,10 +177,9 @@ const V={
   return `<button class="day has${c}${ok?'':' part'}${k===sel?' sel':''}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${i+1}, ${L.length} séance${L.length>1?'s':''}${ok?'':', interrompue'}">${i+1}${svg(ok?'<path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/>':'<circle cx="12" cy="12" r="5"/>')}<i>${cs.map(v=>`<b style="--v:${v}"></b>`).join('')}</i></button>`}).join('');
  const day=sel?by[sel]:[];
  return `<header><h1>Historique</h1></header><div class="card cal"><div class="calh"><button class="ico" data-mv="-1" aria-label="Mois précédent">${svg('<path d="M15 5l-7 7 7 7"/>')}</button><h2 aria-live="polite">${M.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><button class="ico" data-mv="1" aria-label="Mois suivant" ${+M>=+new Date(t.getFullYear(),t.getMonth(),1)?'disabled':''}>${svg('<path d="M9 5l7 7-7 7"/>')}</button></div><div class="grid">${['L','M','M','J','V','S','D'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${'<div></div>'.repeat((M.getDay()+6)%7)}${cells}</div></div>`+
- (sel?`<h2 class="sub">${new Date(day[0].d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="card">${day.map(h=>`<div class="log" style="--v:${colOf(h.n,h.c)}"><div>${esc(h.n)}<div class="dim">${new Date(h.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</div></div><b>${fmt(h.s)}</b></div>`).join('')}</div>`:`<p class="dim">${hist.length?'Aucune séance ce mois-ci.':'Terminez une séance pour gagner votre première étoile.'}</p>`)+
- `<div class="card stats"><div><b>${wk.length}</b><span>cette semaine</span></div><div><b>${fmt(sum)}</b><span>temps, semaine</span></div><div><b>${hist.length}</b><span>au total</span></div></div>`+
- (hist.length?`<div class="card"><button class="add" id="clr" style="color:var(--bad)">Effacer l'historique</button></div>`:'')},
- set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Peut couper la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p>`}
+ (sel?`<h2 class="sub">${new Date(day[0].d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="card">${day.map(h=>`<div class="log" style="--v:${colOf(h.n,h.c)}"><div>${esc(h.n)}<div class="dim">${new Date(h.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</div></div><b>${fmt(h.s)}</b><button class="ico" data-dh="${hist.indexOf(h)}" aria-label="Supprimer ${esc(h.n)} de l'historique">${I.bin}</button></div>`).join('')}</div>`:`<p class="dim">${hist.length?'Aucune séance ce mois-ci.':'Terminez une séance pour gagner votre première étoile.'}</p>`)+
+ `<div class="card stats"><div><b>${wk.length}</b><span>cette semaine</span></div><div><b>${fmt(sum)}</b><span>temps, semaine</span></div><div><b>${hist.length}</b><span>au total</span></div></div>`},
+ set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Peut couper la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p><p class="dim">Version 4</p>`}
 };
 const T=[['timer','Minuteur','<circle cx="12" cy="14" r="7.5"/><path d="M12 14v-4M9.5 3h5"/>'],['list','Séances','<path d="M6 3h12v18l-6-5-6 5z"/>'],['hist','Historique','<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>'],['set','Réglages','<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
 function draw(){
@@ -242,7 +241,7 @@ $('main').addEventListener('click',ev=>{
   else if(D.col){colI=+D.col;$('ename').value=list[colI].name;$('ename').setCustomValidity('');$('palE').innerHTML=pal(list[colI].c);$('dEdit').showModal()}
   else if(D.open){cur=copy(list[D.open]);tab='timer';draw();$('main').scrollTop=0}
   else if(D.del){const old=list.slice();list.splice(D.del,1);save('list',list);draw();toast('Séance supprimée',()=>{list=old;save('list',list)})}
-  else if(b.id==='clr'){const old=hist;hist=[];save('hist',hist);draw();toast('Historique effacé',()=>{hist=old;save('hist',hist)})}
+  else if(D.dh){const old=hist.slice(),day=sel;hist.splice(D.dh,1);save('hist',hist);draw();toast('Ligne supprimée',()=>{hist=old;sel=day;calM=new Date(+day.split('-')[0],day.split('-')[1]-1,1);save('hist',hist)})}
 });
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;calM=sel=null;draw();$('main').scrollTop=0}});
 $('fSave').addEventListener('submit',e=>{e.preventDefault();cur.name=$('wname').value.trim()||'Ma séance';cur.c=$('palS').querySelector('[aria-pressed=true]').dataset.c;
@@ -328,7 +327,13 @@ $('dStop').addEventListener('close',()=>{if(R&&!R.done)resume()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&!R.done&&!R.stop){audio();awake()}});
 $('run').addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')audio()});
 draw();
-/*pwa*/if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});/*endpwa*/
+/*pwa*/if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const sw=navigator.serviceWorker;let had=!!sw.controller,fresh=false;
+  /* nouvelle version : on recharge, mais jamais pendant une séance ou une saisie */
+  const swap=()=>{if(fresh&&!R&&!document.querySelector('dialog[open]')){fresh=false;location.reload()}};
+  sw.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}had=true});
+  sw.register('sw.js',{updateViaCache:'none'}).then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){swap();g.update().catch(()=>{})}})).catch(()=>{});
+}/*endpwa*/
 }
 </script>
 </body>
