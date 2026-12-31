@@ -53,17 +53,29 @@ h1{font-size:33px;line-height:1.05;margin:0;overflow-wrap:anywhere}
 nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:13px;color:var(--dim);border-radius:14px}
 nav [aria-current=page]{color:var(--ink);font-weight:700}
-.w{display:flex;align-items:center}.w>button:first-child{flex:1;text-align:left;padding:16px 4px 16px 18px}
+.w{display:flex;align-items:center}.w>[data-open]{flex:1;text-align:left;padding:16px 4px}.w>[data-col]{margin-left:6px}
+.dot{display:block;width:26px;height:26px;border-radius:9px;background:var(--v)}
 .w strong{display:block;font-size:20px;overflow-wrap:anywhere}.w small,.dim{color:var(--dim);font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 8px;text-align:center}
 .stats b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.stats span{font-size:14px;color:var(--dim)}
-.log{display:flex;justify-content:space-between;gap:12px;padding:14px 18px}.log+.log{border-top:1px solid var(--line)}
+.cal{padding:8px 8px 12px}.calh{display:flex;align-items:center;justify-content:space-between}.calh h2{margin:0;font-size:20px}.calh h2::first-letter{text-transform:uppercase}.calh button:disabled{opacity:.25}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid>span{text-align:center;font-size:13px;color:var(--dim);padding:4px 0}
+.day{height:58px;border-radius:12px;background:#ffffff0a;display:flex;flex-direction:column;align-items:center;padding-top:4px;font-size:13px;line-height:1.2;color:var(--dim);font-variant-numeric:tabular-nums;border:2px solid transparent}
+.day.has{background:#ffffff1c;color:var(--ink)}.day.now{border-color:#6b6f78}.day.sel{border-color:var(--ink)}
+.day svg{width:22px;height:22px;fill:var(--prep);stroke:var(--prep);stroke-width:1.5}.day.part svg{fill:none;stroke:var(--dim)}
+.day i{display:flex;gap:3px;margin-top:2px}.day i b{width:7px;height:7px;border-radius:50%;background:var(--v)}
+.sub{font-size:18px;margin:18px 2px 10px}.sub::first-letter{text-transform:uppercase}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.pal button{height:52px;border-radius:16px;background:var(--v);color:#101113;display:grid;place-items:center}.pal svg{visibility:hidden}.pal [aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.pal [aria-pressed=true] svg{visibility:visible}
+.log{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-left:8px solid var(--v)}.log>div{flex:1}.log+.log{border-top:1px solid var(--line)}
 .log b{font-variant-numeric:tabular-nums}
 #run{position:fixed;inset:0;z-index:5;background:color-mix(in srgb,var(--c) 48%,#fff);color:#0c0d0f;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(26px + env(safe-area-inset-bottom,0px))}
 #fill{position:absolute;inset:0;background:var(--c);transform-origin:bottom}
 #run>:not(#fill){position:relative}
 #rtop{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}
 #mid{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+#ser{font-weight:800;font-size:clamp(50px,17vw,84px);line-height:1;font-variant-numeric:tabular-nums;margin-bottom:12px}#ser small{display:block;font-size:20px;font-weight:600;margin-bottom:2px}
 #ph{font-size:clamp(30px,10vw,46px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
 #num{font-size:min(38vw,34vh,230px);font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #num.l{font-size:min(31vw,34vh,190px)}
@@ -80,7 +92,7 @@ dialog input{width:100%;height:54px;border-radius:16px;border:1px solid var(--li
 dialog .big{background:var(--ink);color:#101113}dialog .big.alt{background:none;color:var(--dim)}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:#101113;border-radius:18px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between;min-height:52px;z-index:4;font-weight:600}
 #toast button{min-height:44px;padding:0 14px;color:#1550b0;font-weight:700}
-@media(orientation:landscape) and (max-height:500px){#num,#num.l{font-size:42vh}#ph{font-size:24px}#set,#nxt{font-size:16px}#ctl{margin-top:4px}#ctl #pp{width:64px;height:64px}#ctl button{width:52px;height:52px}}
+@media(orientation:landscape) and (max-height:500px){#num,#num.l{font-size:32vh}#ser{font-size:30px;margin-bottom:2px}#ser small{display:inline;margin-right:8px}#ph{font-size:24px}#set,#nxt{font-size:16px}#ctl{margin-top:4px}#ctl #pp{width:64px;height:64px}#ctl button{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -94,12 +106,13 @@ dialog .big{background:var(--ink);color:#101113}dialog .big.alt{background:none;
 <section id="run" hidden aria-label="Séance en cours">
   <div id="fill"></div>
   <div id="rtop"><button class="ico" id="x" aria-label="Arrêter la séance"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span id="left"></span></div>
-  <div id="mid"><div id="ph" aria-live="assertive"></div><div id="num"></div><div id="set"></div></div>
+  <div id="mid"><div id="ser"></div><div id="ph" aria-live="assertive"></div><div id="num"></div><div id="set"></div></div>
   <div id="nxt"></div>
   <div id="ctl"><button id="pv" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M18 5L8 12l10 7zM5 5v14"/></svg></button><button id="pp" aria-label="Pause"></button><button id="nx" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="M6 5l10 7-10 7zM19 5v14"/></svg></button></div>
   <div id="end" hidden><button class="big" id="again">Recommencer</button><button class="big alt" id="close">Fermer</button></div>
 </section>
-<dialog id="dSave"><form id="fSave"><h2>Enregistrer la séance</h2><input id="wname" aria-label="Nom de la séance" placeholder="Nom de la séance" maxlength="40" autocomplete="off"><button class="big">Enregistrer</button><button type="button" class="big alt" id="noSave">Annuler</button></form></dialog>
+<dialog id="dSave"><form id="fSave"><h2>Enregistrer la séance</h2><input id="wname" aria-label="Nom de la séance" placeholder="Nom de la séance" maxlength="40" autocomplete="off"><div class="pal" id="palS" role="group" aria-label="Couleur de la séance"></div><button class="big">Enregistrer</button><button type="button" class="big alt" id="noSave">Annuler</button></form></dialog>
+<dialog id="dCol"><h2>Couleur de la séance</h2><div class="pal" id="palC" role="group" aria-label="Couleur"></div><button class="big alt" id="noCol">Annuler</button></dialog>
 <dialog id="dStop"><h2>Arrêter la séance ?</h2><button class="big" id="resume">Reprendre</button><button class="big alt" id="stop">Arrêter</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -118,6 +131,15 @@ let cur=load('cur',{name:'',sets:2,skip:true,ex:[{name:'',work:60,rest:30}]});
 let list=load('list',[{name:'Tabata',sets:8,skip:true,ex:[{name:'',work:20,rest:10}]},
  {name:'Circuit au poids du corps',sets:3,skip:true,ex:[{name:'Squats',work:40,rest:20},{name:'Pompes',work:40,rest:20},{name:'Gainage',work:40,rest:20}]}]);
 let hist=load('hist',[]);
+/* ---- couleurs des séances ---- */
+const PAL=[['#ff8379','Corail'],['#ffa04d','Orange'],['#f2dc5d','Jaune'],['#5fd08a','Vert'],['#4fd0d6','Turquoise'],['#6aa5ff','Bleu'],['#b592ff','Violet'],['#ff8fc7','Rose']];
+const free=()=>(PAL.find(p=>!list.some(w=>w.c===p[0]))||PAL[list.length%PAL.length])[0];
+list.forEach(w=>w.c??=free());save('list',list);
+/* la couleur actuelle de la séance enregistrée l'emporte ; sinon celle notée ce jour-là ; sinon gris */
+const colOf=(n,c)=>list.find(w=>w.name===n)?.c||c||'#8b8f98';
+const pal=c=>PAL.map(p=>`<button type="button" data-c="${p[0]}" style="--v:${p[0]}" aria-label="${p[1]}" aria-pressed="${p[0]===c}">${svg('<path d="M5 13l5 5L20 7"/>')}</button>`).join('');
+let calM=null,sel=null;
+const key=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let set=Object.assign({prep:10,sound:true,voice:false,loud:false,vib:true},load('set',{}));
 let tab='timer';
 const multi=()=>cur.ex.length>1;
@@ -143,10 +165,20 @@ const V={
  cur.ex.map((x,e)=>`<div class="card">${m?`<div class="exh"><input id="n-${e}" data-name="${e}" value="${esc(x.name)}" placeholder="Exercice ${e+1}" maxlength="30" aria-label="Nom de l'exercice ${e+1}" autocomplete="off">${e?`<button class="ico" data-up="${e}" aria-label="Monter">${I.up}</button>`:''}<button class="ico" data-rm="${e}" aria-label="Retirer">${I.bin}</button></div>`:''}${row('work','Travail','var(--work)',e)}${row('rest','Repos','var(--rest)',e)}${m?'':sw('skip',cur.skip,'Ignorer le dernier repos')}</div>`).join('')+
  (m?`<div class="card">${sw('skip',cur.skip,'Ignorer le dernier repos')}</div>`:'')+
  `<div class="card"><button class="add" id="addx">${I.plus}Ajouter un exercice</button></div>`},
- list(){return `<header><h1>Séances</h1></header>`+(list.length?list.map((w,i)=>`<div class="card w"><button data-open="${i}"><strong>${esc(w.name)}</strong><small>${w.ex.length>1?w.ex.length+' exercices, '+w.sets+' tours':w.sets+' × '+fmt(w.ex[0].work)+' / '+fmt(w.ex[0].rest)}, ${fmt(total(w))}</small></button><button class="ico" data-del="${i}" aria-label="Supprimer ${esc(w.name)}">${I.bin}</button></div>`).join(''):`<p class="dim">Aucune séance enregistrée. Réglez le minuteur, puis touchez le signet en haut à droite.</p>`)},
+ list(){return `<header><h1>Séances</h1></header>`+(list.length?list.map((w,i)=>`<div class="card w"><button class="ico" data-col="${i}" aria-label="Changer la couleur de ${esc(w.name)}"><span class="dot" style="--v:${w.c}"></span></button><button data-open="${i}"><strong>${esc(w.name)}</strong><small>${w.ex.length>1?w.ex.length+' exercices, '+w.sets+' tours':w.sets+' × '+fmt(w.ex[0].work)+' / '+fmt(w.ex[0].rest)}, ${fmt(total(w))}</small></button><button class="ico" data-del="${i}" aria-label="Supprimer ${esc(w.name)}">${I.bin}</button></div>`).join(''):`<p class="dim">Aucune séance enregistrée. Réglez le minuteur, puis touchez le signet en haut à droite.</p>`)},
  hist(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);const wk=hist.filter(h=>h.d>=+d),sum=wk.reduce((a,h)=>a+h.s,0);
- return `<header><h1>Historique</h1></header><div class="card stats"><div><b>${wk.length}</b><span>cette semaine</span></div><div><b>${fmt(sum)}</b><span>temps, semaine</span></div><div><b>${hist.length}</b><span>au total</span></div></div>`+
- (hist.length?`<div class="card">${hist.slice(0,100).map(h=>`<div class="log"><div>${esc(h.n)}<div class="dim">${new Date(h.d).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</div></div><b>${fmt(h.s)}</b></div>`).join('')}</div><div class="card"><button class="add" id="clr" style="color:var(--bad)">Effacer l'historique</button></div>`:`<p class="dim">Vos séances terminées s'afficheront ici.</p>`)},
+ const t=new Date(),M=calM??=new Date(t.getFullYear(),t.getMonth(),1),y=M.getFullYear(),m=M.getMonth(),by={};
+ hist.forEach(h=>(by[key(h.d)]??=[]).unshift(h));
+ const n=new Date(y,m+1,0).getDate(),ks=Array.from({length:n},(_,i)=>`${y}-${m+1}-${i+1}`);
+ if(!ks.includes(sel)||!by[sel])sel=ks.findLast(k=>by[k])??null;
+ const cells=ks.map((k,i)=>{const L=by[k],c=k===key(t)?' now':'';if(!L)return `<div class="day${c}">${i+1}</div>`;
+  const ok=L.some(h=>h.ok),cs=[...new Set(L.map(h=>colOf(h.n,h.c)))].slice(0,4);
+  return `<button class="day has${c}${ok?'':' part'}${k===sel?' sel':''}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${i+1}, ${L.length} séance${L.length>1?'s':''}${ok?'':', interrompue'}">${i+1}${svg(ok?'<path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/>':'<circle cx="12" cy="12" r="5"/>')}<i>${cs.map(v=>`<b style="--v:${v}"></b>`).join('')}</i></button>`}).join('');
+ const day=sel?by[sel]:[];
+ return `<header><h1>Historique</h1></header><div class="card cal"><div class="calh"><button class="ico" data-mv="-1" aria-label="Mois précédent">${svg('<path d="M15 5l-7 7 7 7"/>')}</button><h2 aria-live="polite">${M.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><button class="ico" data-mv="1" aria-label="Mois suivant" ${+M>=+new Date(t.getFullYear(),t.getMonth(),1)?'disabled':''}>${svg('<path d="M9 5l7 7-7 7"/>')}</button></div><div class="grid">${['L','M','M','J','V','S','D'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${'<div></div>'.repeat((M.getDay()+6)%7)}${cells}</div></div>`+
+ (sel?`<h2 class="sub">${new Date(day[0].d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="card">${day.map(h=>`<div class="log" style="--v:${colOf(h.n,h.c)}"><div>${esc(h.n)}<div class="dim">${new Date(h.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</div></div><b>${fmt(h.s)}</b></div>`).join('')}</div>`:`<p class="dim">${hist.length?'Aucune séance ce mois-ci.':'Terminez une séance pour gagner votre première étoile.'}</p>`)+
+ `<div class="card stats"><div><b>${wk.length}</b><span>cette semaine</span></div><div><b>${fmt(sum)}</b><span>temps, semaine</span></div><div><b>${hist.length}</b><span>au total</span></div></div>`+
+ (hist.length?`<div class="card"><button class="add" id="clr" style="color:var(--bad)">Effacer l'historique</button></div>`:'')},
  set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Peut couper la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p>`}
 };
 const T=[['timer','Minuteur','<circle cx="12" cy="14" r="7.5"/><path d="M12 14v-4M9.5 3h5"/>'],['list','Séances','<path d="M6 3h12v18l-6-5-6 5z"/>'],['hist','Historique','<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>'],['set','Réglages','<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
@@ -187,7 +219,7 @@ $('main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('i
 $('main').addEventListener('change',e=>{const i=e.target;if(i.dataset.k){put(i.dataset.k,i.dataset.e,/work|rest/.test(i.dataset.k)?parse(i.value):parseInt(i.value,10));sync()}});
 $('main').addEventListener('input',e=>{const n=e.target.dataset.name;if(n!=null){cur.ex[n].name=e.target.value;save('cur',cur)}});
 
-let tt=0;
+let tt=0,colI=0;
 function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent=m;t.hidden=false;
   if(undo){const b=document.createElement('button');b.textContent='Annuler';b.onclick=()=>{undo();t.hidden=true;draw()};t.append(b)}
   tt=setTimeout(()=>t.hidden=true,5000)}
@@ -198,15 +230,21 @@ $('main').addEventListener('click',ev=>{
   else if(D.rm){const old=copy(cur);cur.ex.splice(D.rm,1);draw();toast('Exercice retiré',()=>cur=old)}
   else if(D.up){const i=+D.up;[cur.ex[i-1],cur.ex[i]]=[cur.ex[i],cur.ex[i-1]];draw()}
   else if(b.id==='addx'){cur.ex.push({...cur.ex.at(-1),name:''});draw();$('main').scrollTop=1e6}
-  else if(b.id==='mark'){$('wname').value=cur.name;$('dSave').showModal()}
+  else if(b.id==='mark'){$('wname').value=cur.name;$('palS').innerHTML=pal(list.find(w=>w.name===cur.name)?.c||free());$('dSave').showModal()}
+  else if(D.day){sel=D.day;draw();$('main').querySelector('.day.sel')?.focus({preventScroll:true})}
+  else if(D.mv){calM=new Date(calM.getFullYear(),calM.getMonth()+ +D.mv,1);sel=null;draw();$('main').querySelector(`[data-mv="${D.mv}"]`)?.focus({preventScroll:true})}
+  else if(D.col){colI=+D.col;$('palC').innerHTML=pal(list[colI].c);$('dCol').showModal()}
   else if(D.open){cur=copy(list[D.open]);tab='timer';draw();$('main').scrollTop=0}
   else if(D.del){const old=list.slice();list.splice(D.del,1);save('list',list);draw();toast('Séance supprimée',()=>{list=old;save('list',list)})}
   else if(b.id==='clr'){const old=hist;hist=[];save('hist',hist);draw();toast('Historique effacé',()=>{hist=old;save('hist',hist)})}
 });
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;draw();$('main').scrollTop=0}});
-$('fSave').addEventListener('submit',e=>{e.preventDefault();cur.name=$('wname').value.trim()||'Ma séance';
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;calM=sel=null;draw();$('main').scrollTop=0}});
+$('fSave').addEventListener('submit',e=>{e.preventDefault();cur.name=$('wname').value.trim()||'Ma séance';cur.c=$('palS').querySelector('[aria-pressed=true]').dataset.c;
   const i=list.findIndex(w=>w.name===cur.name);i<0?list.unshift(copy(cur)):list[i]=copy(cur);save('list',list);$('dSave').close();draw();toast(i<0?'Séance enregistrée':'Séance mise à jour')});
 $('noSave').onclick=()=>$('dSave').close();
+$('palS').onclick=e=>{const b=e.target.closest('button');if(b)$('palS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('palC').onclick=e=>{const b=e.target.closest('button');if(!b)return;list[colI].c=b.dataset.c;save('list',list);$('dCol').close();draw()};
+$('noCol').onclick=()=>$('dCol').close();
 
 /* ---- sons ---- */
 let ac=null;
@@ -226,7 +264,7 @@ function start(){
   document.activeElement?.blur?.();audio();
   const w=copy(cur),p=plan(w,set.prep);
   R={w,p,end:p.at(-1).a+p.at(-1).d,t0:now(),stop:null,i:-1,sec:-1,did:0,last:0};
-  $('run').hidden=false;$('ctl').hidden=$('nxt').hidden=false;$('x').hidden=false;$('end').hidden=true;$('app').inert=true;awake();pp();tick();
+  $('run').hidden=false;$('ctl').hidden=$('nxt').hidden=$('ser').hidden=false;$('x').hidden=false;$('end').hidden=true;$('app').inert=true;awake();pp();tick();
 }
 function pp(){$('pp').innerHTML=R.stop?I.play:I.pause;$('pp').setAttribute('aria-label',R.stop?'Reprendre':'Pause')}
 function pause(){if(R&&!R.done&&!R.stop){R.stop=now();pp();sleep()}}
@@ -242,7 +280,7 @@ function paint(){
     const first=R.i<0;R.i=i;R.sec=sec;
     $('run').style.setProperty('--c',`var(--${q.t})`);$('ph').textContent=q.n;
     const m=R.w.ex.length>1;
-    $('set').textContent=q.t==='prep'?'':`${m?'Tour':'Série'} ${q.s} sur ${R.w.sets}`+(m?`, exercice ${q.e+1} sur ${R.w.ex.length}`:'');
+    $('ser').innerHTML=`<small>${m?'Tour':'Série'}</small>${q.s}/${R.w.sets}`;$('set').textContent=m&&q.t!=='prep'?`Exercice ${q.e+1} sur ${R.w.ex.length}`:'';
     const n=R.p[i+1];$('nxt').textContent=n?`Ensuite : ${n.n}, ${fmt(n.d)}`:'Dernière étape';
     if(left>q.d-1.5){if(q.t==='work'){beep(1175,.45);buzz(400)}else if(q.t==='rest'){beep(587,.45);buzz([150,100,150])}
       say(q.t==='rest'&&n?`Repos. Ensuite, ${n.n}`:q.n)}
@@ -253,13 +291,13 @@ function paint(){
   $('fill').style.transform=`scaleY(${left/q.d})`;
 }
 function tick(){if(!R||R.done)return;if(!R.stop)paint();if(R&&!R.done)requestAnimationFrame(tick)}
-function log(ok){const s=Math.round(R.did);if(s<5)return;hist.unshift({d:Date.now(),n:R.w.name||'Entraînement rapide',s,ok});hist.length=Math.min(hist.length,500);save('hist',hist)}
+function log(ok){const s=Math.round(R.did);if(s<5)return;hist.unshift({d:Date.now(),n:R.w.name||'Entraînement rapide',s,ok,c:colOf(R.w.name,R.w.c)});hist.length=Math.min(hist.length,5000);save('hist',hist)}
 function finish(){
   R.done=true;log(true);sleep();
   [0,.18,.36].forEach((a,i)=>beep([784,988,1318][i],.4,a));buzz([200,100,200,100,500]);say('Séance terminée, bravo');
   $('run').style.setProperty('--c','var(--work)');$('fill').style.transform='none';
   $('ph').textContent='Séance terminée';$('num').textContent=fmt(R.did);$('num').className='l';$('set').textContent=R.w.name;$('left').textContent='';
-  $('ctl').hidden=$('nxt').hidden=true;$('x').hidden=true;$('end').hidden=false;
+  $('ctl').hidden=$('nxt').hidden=$('ser').hidden=true;$('x').hidden=true;$('end').hidden=false;
 }
 function shut(){sleep();window.speechSynthesis?.cancel();R=null;$('run').hidden=true;$('app').inert=false;draw()}
 $('go').onclick=start;$('again').onclick=start;$('close').onclick=shut;
