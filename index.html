@@ -143,7 +143,7 @@ const colOf=(n,c)=>list.find(w=>w.name===n)?.c||c||'#8b8f98';
 const pal=c=>PAL.map(p=>`<button type="button" data-c="${p[0]}" style="--v:${p[0]}" aria-label="${p[1]}" aria-pressed="${p[0]===c}">${svg('<path d="M5 13l5 5L20 7"/>')}</button>`).join('');
 let calM=null,sel=null;
 const key=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let set=Object.assign({prep:10,sound:true,voice:false,loud:false,vib:true},load('set',{}));
+let set=Object.assign({prep:10,sound:true,boost:true,voice:false,loud:false,vib:true},load('set',{}));
 let tab='timer';
 const multi=()=>cur.ex.length>1;
 
@@ -194,7 +194,7 @@ const V={
  return `<header><h1>Historique</h1></header><div class="card cal"><div class="calh"><button class="ico" data-mv="-1" aria-label="Mois précédent">${svg('<path d="M15 5l-7 7 7 7"/>')}</button><h2 aria-live="polite">${M.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><button class="ico" data-mv="1" aria-label="Mois suivant" ${+M>=+new Date(t.getFullYear(),t.getMonth(),1)?'disabled':''}>${svg('<path d="M9 5l7 7-7 7"/>')}</button></div><div class="grid">${['L','M','M','J','V','S','D'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${'<div></div>'.repeat((M.getDay()+6)%7)}${cells}</div></div>`+
  (sel?`<h2 class="sub">${new Date(day[0].d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="card">${day.map(h=>`<div class="log" style="--v:${colOf(h.n,h.c)}"><div>${esc(h.n)}<div class="dim">${new Date(h.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</div></div><b>${fmt(h.s)}</b><button class="ico" data-dh="${hist.indexOf(h)}" aria-label="Supprimer ${esc(h.n)} de l'historique">${I.bin}</button></div>`).join('')}</div>`:`<p class="dim">${hist.length?'Aucune séance ce mois-ci.':'Terminez une séance pour gagner votre première étoile.'}</p>`)+
  recap(day.length?new Date(day[0].d):+M===+new Date(t.getFullYear(),t.getMonth(),1)?t:null,M)},
- set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Peut couper la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p><p class="dim">Version 6</p>`}
+ set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('boost',set.boost,'Bips puissants','Plus forts et plus aigus, pour passer par-dessus la musique')}<button class="add" id="try" style="border-top:1px solid var(--line)">${I.play}Tester les bips</button>${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Coupe la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Avec de la musique sur iPhone : désactivez le mode silencieux, sinon les bips restent muets.</p><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p><p class="dim">Version 7</p>`}
 };
 const T=[['timer','Minuteur','<circle cx="12" cy="14" r="7.5"/><path d="M12 14v-4M9.5 3h5"/>'],['list','Séances','<path d="M6 3h12v18l-6-5-6 5z"/>'],['hist','Historique','<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>'],['set','Réglages','<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
 function draw(){
@@ -274,10 +274,11 @@ function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent=m;t.hid
 $('main').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const D=b.dataset;
   if(D.d){if(!held)step(b);held=false}
-  else if(D.sw){const o=D.sw==='skip'?cur:set;o[D.sw]=!o[D.sw];b.setAttribute('aria-checked',o[D.sw]);sync();if(D.sw==='sound'&&set.sound){audio();beep(880,.15)}if(D.sw==='voice'&&set.voice)say('Voix activée')}
+  else if(D.sw){const o=D.sw==='skip'?cur:set;o[D.sw]=!o[D.sw];b.setAttribute('aria-checked',o[D.sw]);sync();if(D.sw==='sound'&&set.sound||D.sw==='boost'){audio();beep(880,.15)}if(D.sw==='voice'&&set.voice)say('Voix activée')}
   else if(D.rm){const old=copy(cur);cur.ex.splice(D.rm,1);draw();toast('Exercice retiré',()=>cur=old)}
   else if(D.up){const i=+D.up;[cur.ex[i-1],cur.ex[i]]=[cur.ex[i],cur.ex[i-1]];draw()}
   else if(b.id==='addx'){cur.ex.push({...cur.ex.at(-1),name:''});draw();$('main').scrollTop=1e6}
+  else if(b.id==='try'){audio();if(!set.sound)toast('Les bips sont désactivés');else{[0,.5,1].forEach(a=>beep(784,.12,a));beep(1175,.45,1.5)}}
   else if(b.id==='upd'){const i=list.findIndex(w=>w.name===cur.name),old=list[i];list[i]={...copy(cur),c:old.c};save('list',list);draw();toast('Séance mise à jour',()=>{list[i]=old;save('list',list)})}
   else if(b.id==='mark'){$('wname').value=cur.name;$('palS').innerHTML=pal(list.find(w=>w.name===cur.name)?.c||free());$('dSave').showModal()}
   else if(D.day){sel=D.day;draw();$('main').querySelector('.day.sel')?.focus({preventScroll:true})}
@@ -308,9 +309,17 @@ $('eDur').onclick=()=>{if(applyEdit()){cur=copy(list[colI]);tab='timer';draw();$
 $('noEdit').onclick=()=>$('dEdit').close();
 
 /* ---- sons ---- */
-let ac=null;
-function audio(){try{if(navigator.audioSession)navigator.audioSession.type=set.loud?'playback':'ambient';ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}}
-function beep(f,d,at=0){if(!set.sound||!ac||ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+let ac=null,shared=false;
+const kind=()=>{try{if(navigator.audioSession)navigator.audioSession.type=set.loud&&!shared?'playback':'ambient'}catch{}};
+function audio(){try{kind();ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}}
+/* une autre appli (musique) a pris le son : on le reprend en mode partagé, sans la couper */
+function wake(){if(ac.state==='interrupted'){shared=true;kind()}return ac.resume().catch(()=>{})}
+function tone(f,d,at){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+  if(set.boost){d=Math.max(d,.18);o.type='square';o.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.85,t+.005);g.gain.setValueAtTime(.85,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d)}
+  else{o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d)}
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+function beep(f,d,at=0){if(!set.sound||!ac)return;if(ac.state==='running')return tone(f,d,at);
+  const t=now();wake().then(()=>{if(ac.state==='running'&&now()-t<400)tone(f,d,at)})}
 function say(t){if(!set.voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}
 const buzz=p=>{if(set.vib&&navigator.vibrate)navigator.vibrate(p)};
 let wl=null;
@@ -322,7 +331,7 @@ let R=null;
 const el=()=>((R.stop??performance.timeOrigin+performance.now())-R.t0)/1000;
 const now=()=>performance.timeOrigin+performance.now();
 function start(){
-  document.activeElement?.blur?.();audio();
+  document.activeElement?.blur?.();shared=false;audio();
   const w=copy(cur),p=plan(w,set.prep);
   R={w,p,end:p.at(-1).a+p.at(-1).d,t0:now(),stop:null,i:-1,sec:-1,did:0,last:0};
   $('run').hidden=false;$('ctl').hidden=$('nxt').hidden=$('ser').hidden=false;$('x').hidden=false;$('end').hidden=true;$('app').inert=true;awake();pp();tick();
@@ -345,7 +354,7 @@ function paint(){
     const n=R.p[i+1];$('nxt').textContent=n?`Ensuite : ${n.n}, ${fmt(n.d)}`:'Dernière étape';
     if(left>q.d-1.5){if(q.t==='work'){beep(1175,.45);buzz(400)}else if(q.t==='rest'){beep(587,.45);buzz([150,100,150])}
       say(q.t==='rest'&&n?`Repos. Ensuite, ${n.n}`:q.n)}
-  }else if(sec!==R.sec){R.sec=sec;if(sec<=3&&sec>0)beep(784,.12)}
+  }else if(sec!==R.sec){R.sec=sec;if(set.sound&&ac&&ac.state!=='running')wake();if(sec<=3&&sec>0)beep(784,.12)}
   const s=q.d>=60?fmt2(sec):String(sec);
   if($('num').textContent!==s){$('num').textContent=s;$('num').className=s.length>3?'l':''}
   $('left').textContent='Reste '+fmt(Math.ceil(R.end-t));
@@ -355,7 +364,7 @@ function tick(){if(!R||R.done)return;if(!R.stop)paint();if(R&&!R.done)requestAni
 function log(ok){const s=Math.round(R.did);if(s<5)return;hist.unshift({d:Date.now(),n:R.w.name||'Entraînement rapide',s,ok,c:colOf(R.w.name,R.w.c)});hist.length=Math.min(hist.length,5000);save('hist',hist)}
 function finish(){
   R.done=true;log(true);sleep();
-  [0,.18,.36].forEach((a,i)=>beep([784,988,1318][i],.4,a));buzz([200,100,200,100,500]);say('Séance terminée, bravo');
+  [0,.18,.36].forEach((a,i)=>beep([784,988,1318][i],set.boost&&i<2?.18:.4,a));buzz([200,100,200,100,500]);say('Séance terminée, bravo');
   $('run').style.setProperty('--c','var(--work)');$('fill').style.transform='none';
   $('ph').textContent='Séance terminée';$('num').textContent=fmt(R.did);$('num').className='l';$('set').textContent=R.w.name;$('left').textContent='';
   $('ctl').hidden=$('nxt').hidden=$('ser').hidden=true;$('x').hidden=true;$('end').hidden=false;
