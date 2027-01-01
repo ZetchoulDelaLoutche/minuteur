@@ -70,6 +70,7 @@ nav [aria-current=page]{color:var(--ink);font-weight:700}
 .sub{font-size:18px;margin:18px 2px 10px}.sub::first-letter{text-transform:uppercase}
 .pal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .pal button{height:52px;border-radius:16px;background:var(--v);color:#101113;display:grid;place-items:center}.pal svg{visibility:hidden}.pal [aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.pal [aria-pressed=true] svg{visibility:visible}
+.when{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 8px}.when span{padding:5px 0;line-height:22px}.when textarea{flex:1 1 110px;font:inherit;font-size:16px;line-height:22px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:5px 2px;height:33px;resize:none;overflow:hidden}.when textarea::placeholder{color:var(--dim)}
 .log{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 6px 10px 18px;border-left:8px solid var(--v)}.log>div{flex:1}.log+.log{border-top:1px solid var(--line)}
 .log b{font-variant-numeric:tabular-nums}
 #run{position:fixed;inset:0;z-index:5;background:color-mix(in srgb,var(--c) 48%,#fff);color:#0c0d0f;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(26px + env(safe-area-inset-bottom,0px))}
@@ -192,16 +193,17 @@ const V={
   return `<button class="day has${c}${ok?'':' part'}${k===sel?' sel':''}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${i+1}, ${L.length} séance${L.length>1?'s':''}${ok?'':', interrompue'}">${i+1}${svg(ok?'<path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8z"/>':'<circle cx="12" cy="12" r="5"/>')}<i>${cs.map(v=>`<b style="--v:${v}"></b>`).join('')}</i></button>`}).join('');
  const day=sel?by[sel]:[];
  return `<header><h1>Historique</h1></header><div class="card cal"><div class="calh"><button class="ico" data-mv="-1" aria-label="Mois précédent">${svg('<path d="M15 5l-7 7 7 7"/>')}</button><h2 aria-live="polite">${M.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><button class="ico" data-mv="1" aria-label="Mois suivant" ${+M>=+new Date(t.getFullYear(),t.getMonth(),1)?'disabled':''}>${svg('<path d="M9 5l7 7-7 7"/>')}</button></div><div class="grid">${['L','M','M','J','V','S','D'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${'<div></div>'.repeat((M.getDay()+6)%7)}${cells}</div></div>`+
- (sel?`<h2 class="sub">${new Date(day[0].d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="card">${day.map(h=>`<div class="log" style="--v:${colOf(h.n,h.c)}"><div>${esc(h.n)}<div class="dim">${new Date(h.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</div></div><b>${fmt(h.s)}</b><button class="ico" data-dh="${hist.indexOf(h)}" aria-label="Supprimer ${esc(h.n)} de l'historique">${I.bin}</button></div>`).join('')}</div>`:`<p class="dim">${hist.length?'Aucune séance ce mois-ci.':'Terminez une séance pour gagner votre première étoile.'}</p>`)+
+ (sel?`<h2 class="sub">${new Date(day[0].d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="card">${day.map(h=>`<div class="log" style="--v:${colOf(h.n,h.c)}"><div>${esc(h.n)}<div class="dim when"><span>${new Date(h.d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}${h.ok?'':', interrompue'}</span><textarea rows="1" data-note="${hist.indexOf(h)}" maxlength="300" placeholder="Ajouter une note" aria-label="Note pour ${esc(h.n)}" enterkeyhint="done">${esc(h.m||'')}</textarea></div></div><b>${fmt(h.s)}</b><button class="ico" data-dh="${hist.indexOf(h)}" aria-label="Supprimer ${esc(h.n)} de l'historique">${I.bin}</button></div>`).join('')}</div>`:`<p class="dim">${hist.length?'Aucune séance ce mois-ci.':'Terminez une séance pour gagner votre première étoile.'}</p>`)+
  recap(day.length?new Date(day[0].d):+M===+new Date(t.getFullYear(),t.getMonth(),1)?t:null,M)},
- set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('boost',set.boost,'Bips puissants','Plus forts et plus aigus, pour passer par-dessus la musique')}<button class="add" id="try" style="border-top:1px solid var(--line)">${I.play}Tester les bips</button>${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Coupe la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Avec de la musique sur iPhone : désactivez le mode silencieux, sinon les bips restent muets.</p><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p><p class="dim">Version 7</p>`}
+ set(){return `<header><h1>Réglages</h1></header><div class="card">${row('prep','Préparation (secondes)','var(--prep)')}</div><div class="card">${sw('sound',set.sound,'Bips','Décompte des 3 dernières secondes et changements')}${sw('boost',set.boost,'Bips puissants','Plus forts et plus aigus, pour passer par-dessus la musique')}<button class="add" id="try" style="border-top:1px solid var(--line)">${I.play}Tester les bips</button>${sw('voice',set.voice,'Voix','Annonce le nom de chaque étape')}${sw('loud',set.loud,'Sonner en mode silencieux','Coupe la musique en cours')}${navigator.vibrate?sw('vib',set.vib,'Vibrations'):''}</div><p class="dim">Avec de la musique sur iPhone : désactivez le mode silencieux, sinon les bips restent muets.</p><p class="dim">Gardez l'application affichée pendant la séance : téléphone verrouillé, les sons s'arrêtent. Le décompte, lui, reste juste au retour.</p><p class="dim">Version 8</p>`}
 };
 const T=[['timer','Minuteur','<circle cx="12" cy="14" r="7.5"/><path d="M12 14v-4M9.5 3h5"/>'],['list','Séances','<path d="M6 3h12v18l-6-5-6 5z"/>'],['hist','Historique','<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/>'],['set','Réglages','<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>']];
 function draw(){
   $('main').innerHTML=V[tab]();
   $('nav').innerHTML=T.map(t=>`<button data-tab="${t[0]}" ${t[0]===tab?'aria-current="page"':''}>${svg(t[2])}${t[1]}</button>`).join('');
-  $('dock').hidden=tab!=='timer';sync();
+  $('dock').hidden=tab!=='timer';sync();document.querySelectorAll('.when textarea').forEach(grow);
 }
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+1+'px'};
 const get=(k,e)=>k==='sets'?cur.sets:k==='prep'?set.prep:cur.ex[e][k];
 function put(k,e,v){
   if(!Number.isFinite(v))return;
@@ -234,9 +236,10 @@ $('main').addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-d
 for(const n of['pointerup','pointercancel','scroll','blur'])addEventListener(n,drop,true);
 $('main').addEventListener('contextmenu',e=>{if(e.target.closest('[data-d]'))e.preventDefault()});
 $('main').addEventListener('focusin',e=>{if(e.target.matches('.row input'))setTimeout(()=>e.target.select(),0)});
-$('main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
+$('main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input,textarea')){e.preventDefault();e.target.blur()}});
 $('main').addEventListener('change',e=>{const i=e.target;if(i.dataset.k){put(i.dataset.k,i.dataset.e,/work|rest/.test(i.dataset.k)?parse(i.value):parseInt(i.value,10));sync()}});
-$('main').addEventListener('input',e=>{const n=e.target.dataset.name;if(n!=null){cur.ex[n].name=e.target.value;save('cur',cur);changed()}});
+$('main').addEventListener('input',e=>{const i=e.target.dataset.note;if(i!=null){const v=e.target.value.trim();if(v)hist[i].m=v;else delete hist[i].m;save('hist',hist);grow(e.target);return}
+  const n=e.target.dataset.name;if(n!=null){cur.ex[n].name=e.target.value;save('cur',cur);changed()}});
 
 /* ---- glisser une séance par sa poignée ---- */
 let G=null;
@@ -384,7 +387,7 @@ draw();
 /*pwa*/if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const sw=navigator.serviceWorker;let had=!!sw.controller,fresh=false;
   /* nouvelle version : on recharge, mais jamais pendant une séance ou une saisie */
-  const swap=()=>{if(fresh&&!R&&!document.querySelector('dialog[open]')){fresh=false;location.reload()}};
+  const swap=()=>{if(fresh&&!R&&!document.querySelector('dialog[open],input:focus,textarea:focus')){fresh=false;location.reload()}};
   sw.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}had=true});
   sw.register('sw.js',{updateViaCache:'none'}).then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){swap();g.update().catch(()=>{})}})).catch(()=>{});
 }/*endpwa*/
